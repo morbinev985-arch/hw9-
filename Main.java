@@ -3,7 +3,7 @@
 public class Main {
     public static void main(String[] args) {
 
-        System.out.printf("задание 1");
+System.out.printf("задание 1");
         int firstFriday = 3;
         int totalMessages = 0;
         for (int day = 1; day <= 31; day++) {
@@ -18,7 +18,7 @@ public class Main {
             System.out.println("Количество напоминаний: " + totalMessages + ". Проверьте правильность первого дня пятницы.");
         }
 
-        System.out.printf("задание 2");
+System.out.printf("задание 2");
         int distance = 0;
         int totalDistance = 42195;
         int step = 500;
@@ -77,7 +77,7 @@ public class Main {
         }
         System.out.println("Количество дней: " + days);
 
-        System.out.printf("задание 4");
+System.out.printf("задание 4");
         int month = 0;
         double total = 0;
         while (true) {
@@ -92,7 +92,7 @@ public class Main {
                 break;
             }
 
-                System.out.printf("задание 5");
+System.out.printf("задание 5");
             double charge = 20.0;
             int minute = 0;
             int overheats = 0;
@@ -116,6 +116,7 @@ public class Main {
             }
             System.out.println("Время зарядки составило " + minute + " минут.");
             System.out.println("Текущий заряд: " + charge + "%");
+    System.out.printf("end");
             }
         }
     }

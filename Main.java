@@ -31,51 +31,52 @@ public class Main {
         } while (distance < totalDistance);
 
         System.out.printf("задание 3");
-        System.out.println("Первая версия (while):");
-        calculateWhile();
-        System.out.println("\nВторая версия (for):");
-        calculateFor();
-    }
 
-    private static void calculateWhile() {
-        int budget = 1000;
+        int totalMoney = 1000;
+        int remainingMoney = totalMoney;
         int days = 0;
-        int currentDay = 1;
-
-        while (budget > 0) {
-            if (currentDay % 5 == 0) {
+        int day = 1;
+        while (remainingMoney >= 0) {
+            if (day % 5 == 0) {
                 days++;
-                currentDay++;
+                day++;
                 continue;
             }
-            budget -= 100;
-            days++;
-            currentDay++;
+            remainingMoney -= 100;
+            if (remainingMoney >= 0) {
+                days++;
+            } else {
+                break;
+            }
+            day++;
         }
-        System.out.println("Количество дней: " + days);
-    }
 
-    private static void calculateFor() {
-        int budget = 1000;
-        int days = 0;
-        int currentDay = 1;
+        System.out.println("Количество дней, на которые хватит бюджета (while): " + days);
 
-        for (int i = 1; i <= 30; i++) {
-            if (currentDay % 5 == 0) {
+        int totalMoney1 = 1000;
+        int remainingMoney1 = totalMoney1;
+        int days1 = 0;
+        int maxDays1 = 100;
+
+        for (int day1 = 1; day1 <= maxDays1; day1++) {
+            if (remainingMoney1 < 0) {
+                break;
+            }
+            if (day % 5 == 0) {
+                //
                 days++;
-                currentDay++;
                 continue;
             }
 
-            if (budget > 0) {
-                budget -= 100;
-                days++;
-                currentDay++;
+            remainingMoney1 -= 100;
+            if (remainingMoney1 >= 0) {
+                days1++;
             } else {
                 break;
             }
         }
-        System.out.println("Количество дней: " + days);
+
+        System.out.println("Количество дней, на которые хватит бюджета (for): " + days1);
 
         System.out.printf("задание 4");
         int month = 0;
@@ -92,8 +93,8 @@ public class Main {
                 break;
             }
 
-                System.out.printf("задание 5");
-            double charge = 20.0;
+            System.out.printf("задание 5");
+            int charge = 20;
             int minute = 0;
             int overheats = 0;
 
@@ -101,10 +102,9 @@ public class Main {
                 minute++;
                 if (minute % 10 == 0) {
                     overheats++;
-                    System.out.println("Перегрев! Зарядка прерывается на 2 минуты. Всего перегревов: " + overheats);
+                    System.out.println("Произошел перегрев! Количество перегревов: " + overheats);
                     minute += 2;
-                    if (overheats == 3) {
-                        System.out.println("Зарядка прекращена из-за перегрева.");
+                    if (overheats > 3) {
                         break;
                     }
                     continue;
@@ -114,10 +114,15 @@ public class Main {
                     charge = 100;
                 }
             }
-            System.out.println("Время зарядки составило " + minute + " минут.");
-            System.out.println("Текущий заряд: " + charge + "%");
+            if (overheats > 3) {
+                System.out.println("Зарядка прекращена досрочно. Текущий заряд: " + charge + "%");
+            } else {
+                System.out.println("Зарядка завершена. Текущий заряд: " + charge + "%");
             }
+            System.out.println("Общее время зарядки: " + minute + " минут");
         }
     }
+}
+
 
 
